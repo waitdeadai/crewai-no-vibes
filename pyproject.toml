@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crewai-no-vibes"
+version = "0.1.0"
+description = "CrewAI Task guardrail blocking verification claims without evidence — empirical F1 0.815 on MAST mode 3.3"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Fernando Lazzarin", email = "fernando@waitdead.com" },
+]
+keywords = [
+    "crewai",
+    "guardrail",
+    "ai-safety",
+    "agent-safety",
+    "verification",
+    "mast",
+    "multi-agent",
+    "llm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries",
+]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+crewai = ["crewai>=0.86"]
+
+[project.urls]
+Homepage = "https://github.com/waitdeadai/crewai-no-vibes"
+Repository = "https://github.com/waitdeadai/crewai-no-vibes"
+Issues = "https://github.com/waitdeadai/crewai-no-vibes/issues"
+"Empirical baseline (MAST-EVAL)" = "https://github.com/waitdeadai/llm-dark-patterns/blob/main/evaluation/MAST-RESULTS.md"
+"Upstream rule pack" = "https://github.com/waitdeadai/agent-closeout-bench/blob/main/rules/closeout/evidence_claims.yaml"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
